@@ -1,4 +1,4 @@
-#### CreateItemsetDatasets
+# CreateItemsetDatasets
  The function CreateItemsetDatasets inspects a set of input tables af data and creates a group of datasets, each corresponding to a item set. Each dataset contains the records of the input tables that match the corresponding item set and is named out of it. 
  
  The main parameters of the function are:
@@ -22,3 +22,73 @@
     - **dirinput**: (optional) the directory where the input tables of data are stored. If not provided the working directory is considered
     - **diroutput**: (optional) the directory where the output item set datasets will be saved. If not provided the working directory is considered
     - **extension**: the extension of the input tables of data (csv and dta are supported)
+
+##	Structure of output
+
+One dataset per itemset. The dataset of a itemset is the union of the selections of the input data tables which match the pairs assigned to the itemset. The data model of the output is the union of the data models of the input, except for the name of the columns listed (optionally) in the option rename_col.
+
+##      Example 1
+
+One single input table, named SURVEY_OBSERVATIONS.csv, contains diagnostic codes in ICD9 and READ, associated to persons:
+
+```
+person_id,so_date,so_source_table,so_source_column,so_source_value
+P1,20131019,CAP1,GEST_ECO,39
+P1,20131019,CAP1,SETTAMEN_ARSNEW,40
+P2,20170112,CAP1,GEST_ECO,40
+P2,20170112,CAP1,SETTAMEN_ARSNEW,40
+P3,20200412,CAP1,GEST_ECO,33
+P3,20200412,CAP1,SETTAMEN_ARSNEW,34
+```
+
+Two itemsets GESTAGE_FROM_LMP_WEEKS and GESTAGE_FROM_USOUNDS_WEEKS are specified
+
+```R
+# the variables of interest are gestational age from last menstrual period and gestational age from ultrasound
+variables_of_our_study <- c("GESTAGE_FROM_LMP_WEEKS","GESTAGE_FROM_USOUNDS_WEEKS")
+
+itemsets_of_our_study <- vector(mode = "list")
+
+### specification GESTAGE_FROM_LMP_WEEK
+itemsets_of_our_study[["GESTAGE_FROM_LMP_WEEKS"]][["SURVEY_OBSERVATIONS"]] <- list(list("CAP1","SETTAMEN_ARSNEW")) 
+
+
+### specification GESTAGE_FROM_USOUNDS_WEEKS
+itemsets_of_our_study[["GESTAGE_FROM_USOUNDS_WEEKS"]][["SURVEY_OBSERVATIONS"]] <- list(list("CAP1","GEST_ECO"))
+```
+
+The function is invoked:
+
+```R
+CreateItemsetDatasets(EAVtables =  c("SURVEY_OBSERVATIONS"),
+                        study_variable_names = variables_of_our_study,
+                        itemset = itemsets_of_our_study, 
+                        dirinput = dirinput,
+                        diroutput = dirtemp,
+                        discard_from_environment = FALSE,
+                        extension = c("csv")
+                        )
+
+```
+
+The output is two datasets:
+
+dataset GESTAGE_FROM_LMP_WEEK...
+
+```
+person_id,so_date,so_source_table,so_source_column,so_source_value
+P1,20131019,CAP1,SETTAMEN_ARSNEW,40
+P2,20170112,CAP1,SETTAMEN_ARSNEW,40
+P3,20200412,CAP1,SETTAMEN_ARSNEW,34
+```
+
+...and dataset GESTAGE_FROM_USOUNDS_WEEKS
+
+```
+person_id,so_date,so_source_table,so_source_column,so_source_value
+P1,20131019,CAP1,GEST_ECO,39
+P2,20170112,CAP1,GEST_ECO,40
+P3,20200412,CAP1,GEST_ECO,33
+
+```
+
