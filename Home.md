@@ -3,7 +3,7 @@
  
  The main parameters of the function are:
 - parameters capturing the data model of the input tables
-    - **EAVtables** a 2-level list specifying, tables in a Entity-Attribute-Value structure; each table is listed with the name of two columns: the one contaning attributes and the one containing values
+    - **EAVtables** a 2-level list specifying, tables in a Entity-Attribute-Value structure; each table is listed with the name of the columns representing the attribute (currently the number of columns must be 2)
     - **datevar** (optional): a 2-level list containing, for each input table of data, the name(s) of the column(s) containing dates (only if extension="csv"), to be saved as dates in the output
     - **dateformat** (optional): a string containing the format of the dates in the input tables of data (only if -datevar- is indicated); the string must be in one of the following:	YYYYDDMM
     -	**numericvar** (optional): a 2-level list containing, for each input table of data, the name(s) of the column(s) containing numbers (only if extension="csv"), to be saved as a number in the output
@@ -57,10 +57,12 @@ itemsets_of_our_study[["GESTAGE_FROM_LMP_WEEKS"]][["SURVEY_OBSERVATIONS"]] <- li
 itemsets_of_our_study[["GESTAGE_FROM_USOUNDS_WEEKS"]][["SURVEY_OBSERVATIONS"]] <- list(list("CAP1","GEST_ECO"))
 ```
 
+
+
 The function is invoked:
 
 ```R
-CreateItemsetDatasets(EAVtables =  c("SURVEY_OBSERVATIONS"),
+CreateItemsetDatasets(EAVtables =  list("SURVEY_OBSERVATIONS" = list(list("SURVEY_OBSERVATIONS", "so_source_table", "so_source_column"))),
                         study_variable_names = variables_of_our_study,
                         itemset = itemsets_of_our_study, 
                         dirinput = dirinput,
@@ -92,3 +94,6 @@ P3,20200412,CAP1,GEST_ECO,33
 
 ```
 
+##      Example 2
+
+The case of two tables is described [here](https://github.com/ARS-toscana/CreateItemsetDatasets/tree/main/examples/01_simple_example)
