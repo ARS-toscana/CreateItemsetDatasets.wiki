@@ -57,12 +57,15 @@ itemsets_of_our_study[["GESTAGE_FROM_LMP_WEEKS"]][["SURVEY_OBSERVATIONS"]] <- li
 itemsets_of_our_study[["GESTAGE_FROM_USOUNDS_WEEKS"]][["SURVEY_OBSERVATIONS"]] <- list(list("CAP1","GEST_ECO"))
 ```
 
+##the columns of the input table where to search for the itemsets
+input_EAVtables<- vector(mode = "list")
+input_EAVtables[["SURVEY_OBSERVATIONS"]] <- list( "so_source_table", "so_source_column")
 
 
 The function is invoked:
 
 ```R
-CreateItemsetDatasets(EAVtables =  list("SURVEY_OBSERVATIONS" = list(list("SURVEY_OBSERVATIONS", "so_source_table", "so_source_column"))),
+CreateItemsetDatasets(EAVtables = input_EAVtables,
                         study_variable_names = variables_of_our_study,
                         itemset = itemsets_of_our_study, 
                         dirinput = dirinput,
