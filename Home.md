@@ -55,12 +55,11 @@ itemsets_of_our_study[["GESTAGE_FROM_LMP_WEEKS"]][["SURVEY_OBSERVATIONS"]] <- li
 
 ### specification GESTAGE_FROM_USOUNDS_WEEKS
 itemsets_of_our_study[["GESTAGE_FROM_USOUNDS_WEEKS"]][["SURVEY_OBSERVATIONS"]] <- list(list("CAP1","GEST_ECO"))
-```
 
-##the columns of the input table where to search for the itemsets
+### the columns of the input table where to search for the itemsets
 input_EAVtables<- vector(mode = "list")
 input_EAVtables[["SURVEY_OBSERVATIONS"]] <- list( "so_source_table", "so_source_column")
-
+```
 
 The function is invoked:
 
